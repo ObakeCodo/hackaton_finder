@@ -293,8 +293,11 @@ Notes: the listing comes from the JSON endpoint at `https://devpost.com/api/hack
 
 Layout (from the design spec): top bar with the scope switch (City · Region · Country), country dropdown, online toggle, last-refreshed line with refresh button; a card grid. Each card: title, local date and time with timezone, format badge, city only (no street address; `venue_text` is stored but not rendered), status badge with days to register and days until the event, prize, source names, and an external button to the official registration page (`rel="noopener"`). Empty state names the scope and offers to widen it. Failed sources appear as a notice with the source name and time.
 
+Card click opens a light detail popup (`EventDetail`) showing only the fields the card already has: title, local dates with timezone, format, city, status, source names, and the registration link. Close with a button or Escape. No descriptions, prizes or organizers in v1.
+
 - [ ] **Step 1: Write failing component tests**:
   - `ScopeSwitch` calls `onChange("region")` when the Region option is clicked.
+  - `EventDetail` shows the title, city and a registration link with `rel="noopener"`, and calls `onClose` on Escape.
   - `StatusBadge` renders "Closing soon · 3 days" for `closing_soon` with 3 days left, and "Unknown" for `unknown` [RF 8].
   - `EventCard` renders the title and a link with `rel="noopener"` and the source URL.
   - `OnlineToggle` calls `onChange(false)` when turned off.
@@ -414,3 +417,7 @@ Same shape as Task 13. Commit `git commit -m "register mlh adapter"`.
 2. Paste box: paste an event link; the app adds and tracks it.
 3. Possible later source: the EU Digital Skills Jobs Platform, which lists Bucharest events.
 4. Street address on cards. Parked by the user: cards show city only for now. `venue_text` is already stored, so this is a display change later.
+5. Saved events: a Saved view for events not yet decided on.
+6. Registered vs. not registered: a per-event status set by the user (not registered, registered, attended); the default view hides registered events.
+7. History: a view of past registered events, with a count.
+8. Rich detail popup: descriptions, prizes and organizers. Needs each adapter to capture those fields.

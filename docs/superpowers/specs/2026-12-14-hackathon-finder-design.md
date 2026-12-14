@@ -97,6 +97,7 @@ One page.
 - Top: scope switch (City · Region · Country), country dropdown, online toggle, last-updated line with refresh button.
 - Body: a card grid sorted as above.
 - Cards: title, date and time in local time with timezone, format (Online / In person), city only (no street address for now), status badge with days left, prize if known, source name, and a button to the official registration page.
+- Card click (light detail popup): clicking a card opens a window showing the fields the card already has (title, dates in local time with timezone, format, city, status, source names, registration link). Descriptions, prizes and organizers are not captured in v1; the rich popup is a future feature.
 - Empty states: name the current scope and offer to widen it.
 - Failed source: a notice that names the source and the time it failed. Other sources still show.
 
@@ -116,6 +117,10 @@ Design references: Luma's city and category filters and clean event cards (scope
 
 1. Watchlist: add creator or organizer sites; the app checks them on each refresh.
 2. Paste box: paste an event link you saw; the app adds and tracks it.
+3. Saved events: save a card to a separate Saved view for events you have not decided on yet.
+4. Registered vs. not registered: each event gets a status you set (not registered, registered, attended). The default view hides registered events. The sources do not reveal sign-ups, so this is manual.
+5. History: registered events move to a History view once their dates have passed, with a count of past hackathons.
+6. Rich detail popup: descriptions, prizes and organizers, which needs each source adapter to capture those fields.
 
 ## Decisions confirmed by the user
 
