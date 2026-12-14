@@ -37,6 +37,8 @@ class Event(Base):
     prize_text: Mapped[str | None] = mapped_column(String(255), nullable=True)
     tags_json: Mapped[str] = mapped_column(Text, default="[]")
     fetched_at: Mapped[datetime] = mapped_column(DateTime)
+    url_key: Mapped[str] = mapped_column(String(1000), index=True, default="")
+    also_sources_json: Mapped[str] = mapped_column(Text, default="[]")
 
 
 class GeocodeCache(Base):
