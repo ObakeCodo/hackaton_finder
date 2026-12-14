@@ -19,4 +19,4 @@ def get_session(path: str | Path | None = None) -> Session:
     db_path = Path(path) if path is not None else config.data_dir() / "hackfind.db"
     engine = create_engine(f"sqlite:///{db_path}", future=True)
     Base.metadata.create_all(engine)
-    return sessionmaker(bind=engine, future=True)()
+    return sessionmaker(bind=engine, future=True, expire_on_commit=False)()
