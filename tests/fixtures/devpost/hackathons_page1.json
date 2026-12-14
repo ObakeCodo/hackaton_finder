@@ -1,0 +1,12 @@
+{
+  "_note": "SYNTHETIC fixture hand-written from the documented listing shape. Replace with a live capture on the user's machine (see verification gate).",
+  "meta": {"total_pages": 1},
+  "hackathons": [
+    {"id": 1001, "title": "Northwind AI Build Weekend", "url": "https://northwind-ai.devpost.com/", "organizationName": "Northwind", "location": "Bucharest, Romania", "openState": "open", "submission_period_dates": "Feb 10 - Feb 14, 2027", "prizeText": "€5,000"},
+    {"id": 1002, "title": "Lumen Online Sprint", "url": "https://lumen-sprint.devpost.com/", "organizationName": "Lumen", "location": "Online", "openState": "upcoming", "submission_period_dates": "Mar 01 - Mar 03, 2027"},
+    {"id": 1003, "title": "Iasi Health Data Hack", "url": "https://iasi-health.devpost.com/", "organizationName": "X", "location": "Iași, Romania", "openState": "open", "submission_period_dates": "Apr 05 - Apr 06, 2027"},
+    {"id": 1004, "title": "Undated Listing", "url": "https://undated.devpost.com/", "location": "Online", "openState": "open"},
+    {"title": "Missing id", "url": "https://noid.devpost.com/", "location": "Online", "submission_period_dates": "Feb 10 - Feb 11, 2027"},
+    {"id": 1005, "title": "Missing url", "location": "Online", "submission_period_dates": "Feb 10 - Feb 11, 2027"}
+  ]
+}
