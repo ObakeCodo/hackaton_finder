@@ -90,3 +90,11 @@ def test_default_home_is_bucharest_on_first_read(tmp_path):
     home = client.get("/api/home").json()
     assert home["country_code"] == "RO"
     assert "Bucharest" in home["display_name"]
+
+
+def test_utc_times_are_sent_with_an_offset():  # browsers read a time with no offset as local time
+    from datetime import datetime
+
+    from hackfind.api import _iso_utc
+
+    assert _iso_utc(datetime(2026, 12, 15, 11, 18)) == "2026-12-15T11:18:00+00:00"

@@ -48,19 +48,24 @@ def _view_json(view) -> dict:
     return data
 
 
+def _iso_utc(naive: datetime) -> str:
+    """Stored times are naive UTC; send them with an offset so browsers convert them."""
+    return naive.replace(tzinfo=timezone.utc).isoformat()
+
+
 def _latest_failures(session: Session) -> list[dict]:
     latest: dict[str, SourceRun] = {}
     for run in session.query(SourceRun).order_by(SourceRun.ran_at).all():
         latest[run.source] = run
     return [
-        {"source": r.source, "ran_at": r.ran_at.isoformat(), "error": r.error}
+        {"source": r.source, "ran_at": _iso_utc(r.ran_at), "error": r.error}
         for r in latest.values() if not r.ok
     ]
 
 
 def _last_refreshed(session: Session) -> str | None:
     value = session.query(func.max(SourceRun.ran_at)).scalar()
-    return value.isoformat() if value else None
+    return _iso_utc(value) if value else None
 
 
 def create_app(
@@ -140,7 +145,7 @@ def create_app(
         report = run_refresh(s, sources, make_geo(s, http), http)
         return {"sources": [
             {"source": r.source, "ok": r.ok, "count": r.count, "error": r.error,
-             "ran_at": r.ran_at.isoformat()} for r in report.sources
+             "ran_at": _iso_utc(r.ran_at)} for r in report.sources
         ]}
 
     if static_dir is not None and static_dir.is_dir():

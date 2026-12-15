@@ -45,6 +45,13 @@ def _country_from_location(location: str) -> str | None:
     return _NAME_TO_CODE.get(tail)
 
 
+def _prize_text(item: dict) -> str | None:
+    """Live Devpost gives prize_amount as markup, e.g. '$<span ...>120,000</span>'."""
+    raw = item.get("prize_amount") or item.get("prizeText") or ""
+    text = re.sub(r"<[^>]+>", "", raw).strip()
+    return text or None
+
+
 def _to_raw_event(item: dict) -> RawEvent | None:
     if not item.get("id") or not item.get("url"):
         return None
@@ -52,7 +59,8 @@ def _to_raw_event(item: dict) -> RawEvent | None:
     if period is None:
         return None  # cannot place the event without a date
     start, end = period
-    location = (item.get("location") or "").strip()
+    displayed = item.get("displayed_location") or {}
+    location = (displayed.get("location") or item.get("location") or "").strip()
     is_online = location.lower() == "online"
     return RawEvent(
         source="devpost",
@@ -67,9 +75,18 @@ def _to_raw_event(item: dict) -> RawEvent | None:
         city_text=None if is_online else location or None,
         country_code=None if is_online else _country_from_location(location),
         registration_deadline=end,  # submission end used as the deadline proxy
-        prize_text=item.get("prizeText"),
+        prize_text=_prize_text(item),
         tags=[],
     )
+
+
+def _total_pages(meta: dict) -> int:
+    """Live Devpost meta gives total_count and per_page; older shapes gave total_pages."""
+    if meta.get("total_pages") is not None:
+        return int(meta["total_pages"])
+    per_page = int(meta.get("per_page") or 0)
+    total = int(meta.get("total_count") or 0)
+    return -(-total // per_page) if per_page else 1
 
 
 class DevpostAdapter:
@@ -101,7 +118,7 @@ class DevpostAdapter:
                     event = _to_raw_event(item)
                     if event is not None:
                         events.append(event)
-                total_pages = (data.get("meta") or {}).get("total_pages", 1)
+                total_pages = _total_pages(data.get("meta") or {})
                 if page >= total_pages:
                     break
                 page += 1

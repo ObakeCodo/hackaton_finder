@@ -27,7 +27,7 @@ Other commands:
 - `hackfind refresh` fetches every source once and exits.
 - `hackfind set-location "Cluj-Napoca" --country RO` changes your home city.
 
-Data is stored in `%LOCALAPPDATA%\hackfind` on Windows, or `~/.local/share/hackfind` elsewhere. Set `XDG_DATA_HOME` to move it.
+Data is stored in `~/.local/share/hackfind` (on Windows, `C:\Users\<you>\.local\share\hackfind`). Set `XDG_DATA_HOME` to move it.
 
 ## Build from source
 
