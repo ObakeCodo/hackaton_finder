@@ -5,3 +5,7 @@ __pycache__/
 node_modules/
 frontend/dist/
 src/hackfind/static/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
