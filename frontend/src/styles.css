@@ -1,0 +1,125 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #1b1b1f;
+  background: #f6f6f8;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.scope-switch button {
+  padding: 6px 12px;
+  border: 1px solid #888;
+  background: #fff;
+  cursor: pointer;
+}
+
+.scope-switch button[aria-pressed="true"] {
+  background: #1b1b1f;
+  color: #fff;
+}
+
+.refresh {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+}
+
+.home-line {
+  font-size: 14px;
+  color: #555;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.card-title {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 13px;
+  background: #e6e6ea;
+}
+
+.badge-closing_soon {
+  background: #ffe3b3;
+}
+
+.badge-open {
+  background: #d3f5d9;
+}
+
+.source-notice {
+  background: #fff3cd;
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-top: 12px;
+}
+
+.error {
+  color: #b00020;
+}
+
+.empty-state {
+  margin-top: 24px;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dialog {
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  max-width: 480px;
+  width: 90%;
+}
+
+.dialog-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
